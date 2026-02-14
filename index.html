@@ -1,0 +1,263 @@
+02.14 5:56 PM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+  /*  Soft Pink Background & Center Card */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffe6f0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /*  Main Card */
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 400px;
+    position: relative;
+  }
+
+  h1 {
+    color: #ff3366;
+    font-family: 'Cursive', sans-serif;
+  }
+
+  button {
+    padding: 10px 25px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #ff6699;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ff3366;
+  }
+
+  /*  Popup Styles */
+  .popup {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+  }
+
+  .popup-content {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    max-width:400px;
+  }
+
+  .section {
+    display:none;
+    margin-top:20px;
+    text-align:left;
+  }
+
+  .section h2 {
+    color: #ff3366;
+    font-family: 'Cursive', sans-serif;
+  }
+
+  .message {
+    margin: 15px 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .video-container {
+    margin: 15px 0;
+    text-align:center;
+  }
+
+  .video-caption {
+    color: #ff3366;
+    margin-top:5px;
+    font-style: italic;
+  }
+
+  /*  Confetti Animation */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff6699;
+    top: -10px;
+    animation: fall 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(600px) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!--  Background Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Happy Valentine's Day ❤️</h1>
+  <button id="openBtn">Open</button>
+</div>
+
+<!--  Will You Be My Valentine Popup -->
+<div class="popup" id="valentinePopup">
+  <div class="popup-content">
+    <h2>Will you be my Valentine, Soumyo?</h2>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<!--  Sections -->
+<div class="card section" id="section1">
+  <h2>My Love Letter to You</h2>
+  <div class="message" id="loveMsg"></div>
+  <button id="loveNext">Next</button>
+</div>
+
+<div class="card section" id="section2">
+  <h2>My Apology Letter</h2>
+  <div class="message" id="apologyMsg"></div>
+  <button id="apologyNext">Next</button>
+</div>
+
+<div class="card section" id="section3">
+  <h2>Video I Made For You</h2>
+  <div class="video-container">
+    <video width="350" controls>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+    <div class="video-caption">Loving you feels like finding a piece of my heart I didn’t even know was missing.</div>
+  </div>
+  <div class="video-container">
+    <video width="350" controls>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+    <div class="video-caption">You didn’t just become a part of my life… you became the feeling that makes everything around me feel more beautiful.</div>
+  </div>
+  <button id="videoNext">Next</button>
+</div>
+
+<div class="card section" id="section4">
+  <h2>Will you hold my hand and go on a date with me?</h2>
+  <button id="dateOption1">Yes, obviously</button>
+  <button id="dateOption2">I am pretending to think… but yes</button>
+</div>
+
+<!--  Final Popup -->
+<div class="popup" id="finalPopup">
+  <div class="popup-content">
+    <h2>Yay! I’m so happy you said yes ❤️</h2>
+    <p>So our date is fixed for 16th February (Monday). I’ll be waiting for you at M.G. Road Metro Station, so please try to come by 11 AM. I’ll be waiting for you.</p>
+  </div>
+</div>
+
+<script>
+  //  Popup Open/Close
+  const openBtn = document.getElementById("openBtn");
+  const valentinePopup = document.getElementById("valentinePopup");
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+
+  openBtn.onclick = () => valentinePopup.style.display = "flex";
+  noBtn.onclick = () => alert("You have to say YES to continue! ");
+
+  yesBtn.onclick = () => {
+    valentinePopup.style.display = "none";
+    document.getElementById("section1").style.display = "block";
+  }
+
+  //  Messages
+  const loveMsgs = [
+    "Happy Valentine’s Day to the person who brought so much warmth and happiness into my life. You came when I never expected anyone to mean so much to me, yet you made everything feel so natural and beautiful. Every small conversation, every memory, and every moment with you holds a special place in my heart. I’m truly grateful to have you in my life.",
+    "Loving you has taught me how beautiful and comforting love can feel. You made me feel valued, cared for, and understood in ways words can’t fully explain. Even the simplest moments with you feel meaningful. Thank you for being someone who makes my world feel a little brighter and my heart feel a little fuller. Happy Valentine’s Day ❤️",
+    "Love is not just about perfect days, it is also about staying, understanding, and choosing each other through everything. No matter what happens, my feelings for you have always been real and deep. I feel lucky that life gave me someone who makes every moment feel special just by being there. Happy Valentine’s Day to my favourite person."
+  ];
+  let loveIndex = 0;
+  const loveMsgEl = document.getElementById("loveMsg");
+  const loveNext = document.getElementById("loveNext");
+  loveMsgEl.innerText = loveMsgs[loveIndex];
+
+  loveNext.onclick = () => {
+    loveIndex++;
+    if (loveIndex < loveMsgs.length) {
+      loveMsgEl.innerText = loveMsgs[loveIndex];
+    } else {
+      document.getElementById("section1").style.display = "none";
+      document.getElementById("section2").style.display = "block";
+    }
+  }
+
+  //  Apology Messages
+  const apologyMsgs = [
+    "I am truly sorry for hurting you. The thought that I became the reason behind your sadness breaks my heart more than I can explain. You are someone who means so much to me, and I never wanted to make you feel anything less than loved and valued. Sometimes I fail to express myself properly, sometimes I make mistakes without realizing how deeply they might affect you. But one thing I want you to believe is that my feelings for you have always been pure and honest. I miss the warmth between us, I miss us being okay, and I really wish I could take back every moment that hurt you.",
+    "I don’t know if words are enough to fix things, but I still want to say I am deeply sorry. Hurting you was never my intention, because you are one of the most important people in my life. Seeing distance or silence between us makes me realise how much you truly matter to me. I may not always be perfect, but my love, care, and respect for you are always real. I am willing to understand, to listen, and to make things right, because what we share is too precious for me to lose. I just hope someday you can forgive me and feel the same comfort with me again."
+  ];
+  let apologyIndex = 0;
+  const apologyMsgEl = document.getElementById("apologyMsg");
+  const apologyNext = document.getElementById("apologyNext");
+  apologyMsgEl.innerText = apologyMsgs[apologyIndex];
+
+  apologyNext.onclick = () => {
+    apologyIndex++;
+    if (apologyIndex < apologyMsgs.length) {
+      apologyMsgEl.innerText = apologyMsgs[apologyIndex];
+    } else {
+      document.getElementById("section2").style.display = "none";
+      document.getElementById("section3").style.display = "block";
+    }
+  }
+
+  // Video Next
+  document.getElementById("videoNext").onclick = () => {
+    document.getElementById("section3").style.display = "none";
+    document.getElementById("section4").style.display = "block";
+  }
+
+  // Date Option Buttons
+  document.getElementById("dateOption1").onclick = document.getElementById("dateOption2").onclick = () => {
+    document.getElementById("section4").style.display = "none";
+    document.getElementById("finalPopup").style.display = "flex";
+  }
+
+  //  Confetti
+  for(let i=0;i<100;i++){
+    let conf = document.createElement('div');
+    conf.classList.add('confetti');
+    conf.style.left = Math.random()*100 + '%';
+    conf.style.animationDuration = 3 + Math.random()*5 + 's';
+    conf.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(conf);
+  }
+</script>
+
+</body>
+</html>
